@@ -106,6 +106,8 @@ def _fingerprint(text):
 
 
 def _choose(entries):
+    if not entries:
+        raise SystemExit("shortlist is empty: nothing to choose from")
     already = set()
     for entry in entries:
         wording = entry[0]
