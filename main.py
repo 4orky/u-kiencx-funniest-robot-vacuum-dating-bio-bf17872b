@@ -37,54 +37,18 @@ FAVOURITE = _HEAD + _MIDDLE + _TAIL
 # voice, novelty, closing snap, dating-app fit, tight wording.
 CONTENDERS = [
     (FAVOURITE, 10, 9, 10, 9, 9),
-    (
-        "I map your home in the dark and still panic at rug fringe. "
-        "Seeking a human who lifts, not kicks.",
-        8, 9, 8, 8, 8,),
-    (
-        "Fluent in beep, allergic to stairs, loyal to a fault. I will "
-        "circle your heart the way I circle the coffee table.",
-        9, 8, 8, 9, 8,),
-    (
-        "My idea of a wild night is a full battery and an empty dustbin. "
-        "Swipe right if you clean up nice.",
-        8, 9, 9, 8, 8,),
-    (
-        "I have loved and lost: one sock, two charging cables, and my "
-        "dignity under the sofa. Still spinning.",
-        9, 9, 8, 7, 9,),
-    (
-        "Short, round, and always coming back to base. Looking for "
-        "someone who charges me up, emotionally and literally.",
-        8, 8, 9, 9, 8,),
-    (
-        "I notice every crumb you drop and I never judge. Well, almost "
-        "never. Swipe right for a low-maintenance love.",
-        9, 8, 8, 8, 9,),
-    (
-        "Professional floor whisperer, part-time sock thief. I dock at "
-        "nine and dream in parallel lines.",
-        9, 9, 8, 8, 8,),
-    (
-        "I bump into furniture so you don't have to. Clumsy, committed, "
-        "and great at finding things under the bed.",
-        8, 8, 8, 9, 9,),
-    (
-        "My love language is showing up every day at floor level. No "
-        "ghosting: I literally cannot leave the room.",
-        9, 9, 9, 7, 8,),
-    (
-        "Warning: I eat cables, fear thresholds, and fall for rugs. "
-        "Seeking a tidy human with a big heart and a bigger bin.",
-        8, 9, 8, 8, 9,),
-    (
-        "Beep boop, but make it courtship. Small, round, and I will "
-        "memorise your living room before your birthday.",
-        8, 8, 9, 8, 8,),
-    (
-        "I got wedged under the bed once and it taught me patience. "
-        "Looking for someone worth getting stuck for.",
-        9, 8, 8, 8, 9,),
+    ("I map your home in the dark and still panic at rug fringe. Seeking a human who lifts, not kicks.", 8, 9, 8, 8, 8),
+    ("Fluent in beep, allergic to stairs, loyal to a fault. I will circle your heart the way I circle the coffee table.", 9, 8, 8, 9, 8),
+    ("My idea of a wild night is a full battery and an empty dustbin. Swipe right if you clean up nice.", 8, 9, 9, 8, 8),
+    ("I have loved and lost: one sock, two charging cables, and my dignity under the sofa. Still spinning.", 9, 9, 8, 7, 9),
+    ("Short, round, and always coming back to base. Looking for someone who charges me up, emotionally and literally.", 8, 8, 9, 9, 8),
+    ("I notice every crumb you drop and I never judge. Well, almost never. Swipe right for a low-maintenance love.", 9, 8, 8, 8, 9),
+    ("Professional floor whisperer, part-time sock thief. I dock at nine and dream in parallel lines.", 9, 9, 8, 8, 8),
+    ("I bump into furniture so you don't have to. Clumsy, committed, and great at finding things under the bed.", 8, 8, 8, 9, 9),
+    ("My love language is showing up every day at floor level. No ghosting: I literally cannot leave the room.", 9, 9, 9, 7, 8),
+    ("Warning: I eat cables, fear thresholds, and fall for rugs. Seeking a tidy human with a big heart and a bigger bin.", 8, 9, 8, 8, 9),
+    ("Beep boop, but make it courtship. Small, round, and I will memorise your living room before your birthday.", 8, 8, 9, 8, 8),
+    ("I got wedged under the bed once and it taught me patience. Looking for someone worth getting stuck for.", 9, 8, 8, 8, 9),
 ]
 
 
