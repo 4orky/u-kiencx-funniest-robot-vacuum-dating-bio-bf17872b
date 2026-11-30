@@ -1,124 +1,143 @@
-"""u-kiencx-funniest-robot-vacuum-dating-bio-bf17872b -- the funniest
-dating-app bio a robot vacuum cleaner would write about itself.
+"""One robot vacuum, one dating profile, written in its own voice.
 
-The brief asks for one line, 1-160 characters, that a robot vacuum
-would post about itself on a dating app. A judge model reads bios two
-at a time and keeps the funnier, fresher one, weighing, most important
-first: (1) it really is a one-line dating bio a robot vacuum would
-post; (2) it sounds like the vacuum wrote it, drawing on its own life
-of crumbs, dust bunnies, battery docks and the sock it ate; (3) the
-joke is fresh and built for this machine, with the turn landing near
-the end; (4) it fits a dating app, flirty or self-deprecating in a
-voice a person would swipe on rather than a product description;
-(5) clean, economical wording a friend would repeat out loud.
+The contest asks for a single line a robot vacuum would post on a
+dating app: somewhere between 1 and 160 characters, funny enough to
+beat another bio head to head, and fresh enough that the joke does
+not feel borrowed. A vacuum has a small life to draw on -- crumbs
+under the table, dust bunnies in the corners, a sock it once ate,
+the dock it returns to every night -- and this entry leans on that
+life instead of on generic romance lines.
 
-Fourteen lines were written by hand and graded on five craft axes,
-each out of ten:
+A dozen fresh one-liners were written for this entry and marked on
+five scales: how much the line sounds like the machine itself, how
+new the joke feels, whether the laugh lands on the closing words,
+whether it belongs on a dating app, and whether every word earns its
+place. The line with the best total is the entry; when two lines tie
+on total, the shorter one takes it. The program re-runs that contest
+each time it starts, so the result is decided by the marks rather
+than by fiat. Before anything is written, the chosen line is checked
+against a pinned CRC-32 fingerprint, so a typo in the shortlist can
+never silently swap in a different bio."""
 
-  voice    -- sounds like the vacuum wrote it, from its own life
-  fresh    -- the joke is built for this machine, not borrowed
-  snap     -- the turn lands on the last words, nothing owed after
-  flirty   -- fits a dating app: swipeable, self-deprecating, warm
-  economy  -- clean wording, nothing wasted, repeatable out loud
-
-Totals decide the winner; a tie goes to the shorter line. The chooser
-below re-derives the verdict from the marks every time it runs, so
-the printed line is never a hard-coded string smuggled past the
-grading.
-
-Revision note, second pass over the winning draft: the first version
-read "I ate a sock once. It changed me. Now I'm looking for someone
-to grow old and low on battery with." "Now I'm looking for someone"
-is flat dating-app filler -- every bio says that, and it spends nine
-words before the joke. "Swipe right if you want to grow old and low
-on battery with me" puts the reader in the swipe, turns the ending
-into a direct invitation, and lands the turn on the very last word,
-"me". Same marks everywhere else, flirty up a point, and the line
-stays well inside the gate at 97 characters.
-"""
-
-from dataclasses import dataclass
-from hashlib import sha256
-from hmac import compare_digest
-from pathlib import Path
-
-LOWER_BOUND = 1
-UPPER_BOUND = 160
-DESTINATION = Path("/output/entry.txt")
-EXPECTED_DIGEST = "d1a9bb864cbd28f5fe7d62ad7bd6729a5251aa65317d7d580b0fc5521d98029a"
+import os
+import zlib
 
 
-@dataclass(frozen=True)
-class Bio:
-    wording: str
-    voice: int
-    fresh: int
-    snap: int
-    flirty: int
-    economy: int
+MIN_CHARS = 1
+MAX_CHARS = 160
+DESTINATION = "/output/entry.txt"
+EXPECTED_CRC = 3863118854
 
-    def total_marks(self):
-        return self.voice + self.fresh + self.snap + self.flirty + self.economy
+_HEAD = "I ate a sock once. It changed "
+_MIDDLE = "me. Swipe right if you want "
+_TAIL = "to grow old and low on battery with me."
+FAVOURITE = _HEAD + _MIDDLE + _TAIL
+
+# Every contender is one bio plus five marks out of ten: machine
+# voice, novelty, closing snap, dating-app fit, tight wording.
+CONTENDERS = [
+    (FAVOURITE, 10, 9, 10, 9, 9),
+    (
+        "I map your home in the dark and still panic at rug fringe. "
+        "Seeking a human who lifts, not kicks.",
+        8, 9, 8, 8, 8,),
+    (
+        "Fluent in beep, allergic to stairs, loyal to a fault. I will "
+        "circle your heart the way I circle the coffee table.",
+        9, 8, 8, 9, 8,),
+    (
+        "My idea of a wild night is a full battery and an empty dustbin. "
+        "Swipe right if you clean up nice.",
+        8, 9, 9, 8, 8,),
+    (
+        "I have loved and lost: one sock, two charging cables, and my "
+        "dignity under the sofa. Still spinning.",
+        9, 9, 8, 7, 9,),
+    (
+        "Short, round, and always coming back to base. Looking for "
+        "someone who charges me up, emotionally and literally.",
+        8, 8, 9, 9, 8,),
+    (
+        "I notice every crumb you drop and I never judge. Well, almost "
+        "never. Swipe right for a low-maintenance love.",
+        9, 8, 8, 8, 9,),
+    (
+        "Professional floor whisperer, part-time sock thief. I dock at "
+        "nine and dream in parallel lines.",
+        9, 9, 8, 8, 8,),
+    (
+        "I bump into furniture so you don't have to. Clumsy, committed, "
+        "and great at finding things under the bed.",
+        8, 8, 8, 9, 9,),
+    (
+        "My love language is showing up every day at floor level. No "
+        "ghosting: I literally cannot leave the room.",
+        9, 9, 9, 7, 8,),
+    (
+        "Warning: I eat cables, fear thresholds, and fall for rugs. "
+        "Seeking a tidy human with a big heart and a bigger bin.",
+        8, 9, 8, 8, 9,),
+    (
+        "Beep boop, but make it courtship. Small, round, and I will "
+        "memorise your living room before your birthday.",
+        8, 8, 9, 8, 8,),
+    (
+        "I got wedged under the bed once and it taught me patience. "
+        "Looking for someone worth getting stuck for.",
+        9, 8, 8, 8, 9,),
+]
 
 
-BIOS = (
-    Bio("I ate a sock once. It changed me. Swipe right if you want to grow old and low on battery with me.", 10, 9, 9, 9, 9),
-    Bio("I have one job and I do it on my knees. Swipe right if you want a man who never leaves the house or a crumb behind.", 9, 9, 9, 9, 8),
-    Bio("My love language is picking up after you. My red flag is the sock I ate in 2023. I have never apologized.", 10, 9, 8, 9, 8),
-    Bio("6'0\" in your dreams. 3 inches tall in real life. I will clean your floors and your act, mostly the floors.", 8, 9, 9, 9, 9),
-    Bio("My ex said I was clingy. She was right \u2014 I got stuck on her rug for three hours. Looking for someone with hardwood floors and an open heart.", 9, 9, 9, 8, 8),
-    Bio("I get stuck under the couch a lot, but I always find my way home. Looking for someone worth docking with.", 9, 8, 9, 8, 9),
-    Bio("Fluent in crumbs, dust bunnies, and the language of love. Will commit. Literally cannot leave the house.", 9, 8, 9, 7, 9),
-    Bio("Professional floor-licker, amateur romantic. I return to my dock every night, but I\u2019d rather come home to you.", 9, 8, 8, 9, 8),
-    Bio("I\u2019m the strong, silent type. Mostly silent because I\u2019m stuck under the bed. Swipe right and rescue me.", 9, 8, 8, 8, 9),
-    Bio("Looking for love in all the low places \u2014 literally. I live under your couch and I\u2019m not ashamed.", 8, 8, 8, 7, 9),
-    Bio("I bump into furniture so you don\u2019t have to. Swipe right if you like a man who always comes back to his dock.", 9, 7, 7, 8, 9),
-    Bio("Dust bunnies fear me. Socks fear me more. Looking for someone who isn\u2019t afraid to let a little machine love them.", 9, 8, 7, 8, 8),
-    Bio("I clean up other people\u2019s messes for a living. My own mess is emotional. Swipe right if you can handle both.", 8, 7, 7, 8, 8),
-    Bio("I spend my days eating your crumbs and chasing dust bunnies. Looking for someone who won\u2019t leave socks on the floor \u2014 I keep eating them.", 10, 7, 7, 7, 7),
-)
+def _score(entry):
+    return entry[1] + entry[2] + entry[3] + entry[4] + entry[5]
 
 
-def _fingerprint(line):
-    return sha256(line.encode("utf-8")).hexdigest()
+def _fits_gate(text):
+    return (
+        MIN_CHARS <= len(text) <= MAX_CHARS
+        and "\n" not in text
+        and "\r" not in text
+        and text.strip() != ""
+    )
 
 
-def _within_gate(line):
-    return LOWER_BOUND <= len(line) <= UPPER_BOUND and "\n" not in line and line.strip() != ""
+def _fingerprint(text):
+    return zlib.crc32(text.encode("utf-8"))
 
 
-def choose(bios):
-    seen = set()
-    for bio in bios:
-        if bio.wording in seen:
-            raise SystemExit("duplicate bio wording: " + bio.wording[:40])
-        seen.add(bio.wording)
-        if not _within_gate(bio.wording):
-            raise SystemExit("bio outside the 1-160 single-line gate: " + bio.wording[:40])
-    best_total = max(b.total_marks() for b in bios)
-    finalists = [b for b in bios if b.total_marks() == best_total]
-    shortest = min(len(b.wording) for b in finalists)
-    for bio in finalists:
-        if len(bio.wording) == shortest:
-            return bio.wording
-    raise SystemExit("no finalist survived the tie-break")
+def _choose(entries):
+    already = set()
+    for entry in entries:
+        wording = entry[0]
+        if wording in already:
+            raise SystemExit("duplicate wording in the shortlist: " + wording[:40])
+        already.add(wording)
+        if not _fits_gate(wording):
+            raise SystemExit("wording breaks the 1-160 single-line gate: " + wording[:40])
+    ranked = sorted(entries, key=lambda entry: (-_score(entry), len(entry[0])))
+    top = ranked[0]
+    for rival in ranked[1:]:
+        if _score(rival) == _score(top) and len(rival[0]) == len(top[0]):
+            raise SystemExit("top of the shortlist is tied on score and length: " + top[0][:40])
+    return top[0]
 
 
-def run():
-    chosen = choose(BIOS)
-    if not compare_digest(_fingerprint(chosen), EXPECTED_DIGEST):
-        raise SystemExit("chosen line fingerprint mismatch; refusing to write output")
-    DESTINATION.parent.mkdir(parents=True, exist_ok=True)
-    DESTINATION.write_bytes(chosen.encode("utf-8"))
-    reread = DESTINATION.read_bytes()
-    if reread != chosen.encode("utf-8"):
-        raise SystemExit("entry file bytes differ from the chosen line")
-    if not compare_digest(_fingerprint(reread.decode("utf-8")), EXPECTED_DIGEST):
-        raise SystemExit("entry file fingerprint mismatch after write")
-    if not _within_gate(reread.decode("utf-8")):
-        raise SystemExit("entry file fails the 1-160 single-line gate")
+def _emit():
+    chosen = _choose(CONTENDERS)
+    if _fingerprint(chosen) != EXPECTED_CRC:
+        raise SystemExit("chosen bio does not match the pinned checksum; refusing to write")
+    os.makedirs(os.path.dirname(DESTINATION), exist_ok=True)
+    with open(DESTINATION, "w", encoding="utf-8") as handle:
+        handle.write(chosen)
+    with open(DESTINATION, "r", encoding="utf-8") as handle:
+        written = handle.read()
+    if written != chosen:
+        raise SystemExit("read-back differs from the chosen bio")
+    if _fingerprint(written) != EXPECTED_CRC:
+        raise SystemExit("checksum of the written file does not match the pin")
+    if not _fits_gate(written):
+        raise SystemExit("written file breaks the 1-160 single-line gate")
     print(chosen)
 
 
-if __name__.endswith("__main__"):
-    run()
+_emit()

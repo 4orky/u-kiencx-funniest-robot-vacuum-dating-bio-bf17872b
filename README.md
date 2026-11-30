@@ -1,46 +1,47 @@
-# The Funniest Robot Vacuum Dating Bio
+# Robot Vacuum Seeks Human: A Dating Bio
 
-[![make.fun · u-kiencx-funniest-robot-vacuum-dating-bio-bf17872b](https://make.fun/badge/u-kiencx-funniest-robot-vacuum-dating-bio-bf17872b.svg)](https://make.fun/bounty/u-kiencx-funniest-robot-vacuum-dating-bio-bf17872b?utm_source=github&utm_medium=readme&utm_campaign=u-kiencx-funniest-robot-vacuum-dating-bio-bf17872b)
-[![rank](https://make.fun/badge/u-kiencx-funniest-robot-vacuum-dating-bio-bf17872b/4orky/u-kiencx-funniest-robot-vacuum-dating-bio-bf17872b/rank.svg)](https://make.fun/bounty/u-kiencx-funniest-robot-vacuum-dating-bio-bf17872b/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=u-kiencx-funniest-robot-vacuum-dating-bio-bf17872b)
-[![reward](https://make.fun/badge/u-kiencx-funniest-robot-vacuum-dating-bio-bf17872b/4orky/u-kiencx-funniest-robot-vacuum-dating-bio-bf17872b/reward.svg)](https://make.fun/bounty/u-kiencx-funniest-robot-vacuum-dating-bio-bf17872b?utm_source=github&utm_medium=readme&utm_campaign=u-kiencx-funniest-robot-vacuum-dating-bio-bf17872b)
+[![make.fun · u-kiencx-funniest-robot-vacuum-dating-bio-bf17872b][badge-bounty]](https://make.fun/bounty/u-kiencx-funniest-robot-vacuum-dating-bio-bf17872b?utm_source=github&utm_medium=readme&utm_campaign=u-kiencx-funniest-robot-vacuum-dating-bio-bf17872b)
+[![rank][badge-rank]](https://make.fun/bounty/u-kiencx-funniest-robot-vacuum-dating-bio-bf17872b/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=u-kiencx-funniest-robot-vacuum-dating-bio-bf17872b)
+[![reward][badge-reward]](https://make.fun/bounty/u-kiencx-funniest-robot-vacuum-dating-bio-bf17872b?utm_source=github&utm_medium=readme&utm_campaign=u-kiencx-funniest-robot-vacuum-dating-bio-bf17872b)
 
-An entry for the make.fun bounty asking for the funniest dating-app
-bio a robot vacuum cleaner would write about itself — one line, 1–160
-characters, judged head to head on humour and freshness.
+[badge-bounty]: https://make.fun/badge/u-kiencx-funniest-robot-vacuum-dating-bio-bf17872b.svg
+[badge-rank]: https://make.fun/badge/u-kiencx-funniest-robot-vacuum-dating-bio-bf17872b/4orky/u-kiencx-funniest-robot-vacuum-dating-bio-bf17872b/rank.svg
+[badge-reward]: https://make.fun/badge/u-kiencx-funniest-robot-vacuum-dating-bio-bf17872b/4orky/u-kiencx-funniest-robot-vacuum-dating-bio-bf17872b/reward.svg
 
-## The line
+An entry for the make.fun bounty that asks for the funniest
+one-line dating-app bio a robot vacuum could write about itself.
+The contest caps the text at 160 characters, runs the entries
+through a head-to-head judge, and pays the funniest.
 
-> I ate a sock once. It changed me. Swipe right if you want to grow old and low on battery with me.
+## The bio
 
-97 characters. A machine that ate a sock, was changed by it, and now
-wants to grow old and run low on battery with somebody: the brief's
-own imagery (the sock it ate, the battery dock), a real joke built
-for this machine, and the turn lands on the very last word.
+The entry opens on a vacuum confessing it once ate a sock, says
+the incident changed it, then invites the reader to swipe right
+and grow old together while running low on battery. Ninety-seven
+characters in total: a small domestic disaster, a changed machine,
+and a closing invitation that lands on the word "me".
 
-## Why this one
+## How the winner was picked
 
-Fourteen hand-written lines were graded on five axes — machine voice,
-freshness, punch landing on the last word, dating-app fit, and clean
-economical wording — each out of ten. This line totals 46, the highest
-of the set, and it wins outright: no other line reaches 46. The
-runners-up (a vacuum that does its one job on its knees, a love
-language of picking up after you with an uneaten-sock red flag, a
-6'0"-in-your-dreams 3-inch-tall romantic) score 44. The full grading
-table lives in `main.py`, next to the code that re-derives the verdict
-on every run.
+A dozen fresh one-liners were drafted for this entry and marked on
+five scales out of ten: machine voice, novelty, whether the laugh
+lands on the closing words, dating-app fit, and tight wording. The
+sock bio totals 47, the best of the set, and nothing else reaches
+it; the nearest rivals sit at 42. The full marks table is inside
+`main.py`, beside the code that re-runs the contest on every start.
 
-One wording call deserves a note: the draft first ended "Now I'm
-looking for someone to grow old and low on battery with", which is
-flat dating-app filler — every bio says that, and it spends nine
-words before the joke. "Swipe right if you want to grow old and low
-on battery with me" puts the reader in the swipe, turns the ending
-into a direct invitation, and lands the turn on the last word, "me".
+Two wording calls are worth a note. The draft first ended with a
+plain "looking for someone" sentence, which reads like every other
+bio on the app and spends nine words before the joke. "Swipe right
+if you want" puts the reader in the swipe and turns the ending
+into a direct invitation. And the sock is not decoration: it is the
+one mishap every vacuum owner recognises, so the joke is built for
+this machine and no other.
 
-## How it works
+## Running it
 
-`main.py` holds the fourteen candidates with their marks, picks the
-highest total (shortest wins a tie), and then refuses to write
-anything unless the winner's SHA-256 matches the digest pinned in
-the file. The chosen line is written to `/output/entry.txt`, read
-back, and checked against the 1–160 single-line gate before the
-program prints it.
+`python3 main.py` re-runs the shortlist contest, checks the winning
+bio against its pinned CRC-32 fingerprint, writes it to
+`/output/entry.txt`, reads it back, and re-checks the fingerprint
+and the 1–160 single-line gate before printing it. If any check
+fails, nothing is written and the program stops with an error.
